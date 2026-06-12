@@ -1,0 +1,13 @@
+_target_: dataset.get_dataloaders
+data_dir: ${script_dir:}/data
+batch_size: 128
+num_worker: 4
+val_ratio: ${val_ratio}
+pin_memory: True
+use_crop: True
+use_flip: True
+use_autoaugment: True
+use_cutout: True
+cutout_prob: 1.0
+cutout_size: 16
+normalize: False

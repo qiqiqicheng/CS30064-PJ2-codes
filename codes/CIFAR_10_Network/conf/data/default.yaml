@@ -1,0 +1,7 @@
+_target_: dataset.get_dataloaders
+data_dir: ${script_dir:}/data
+batch_size: 128
+num_worker: 4
+val_ratio: ${val_ratio}
+pin_memory: True
+normalize: False

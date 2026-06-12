@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - model: wrn
+  - data: augmented
+  - optimizer: sgd
+  - scheduler: multi_step
+  - _self_
+  - experiment: null
+
+max_epoch: 250
+early_stopping_patience: 0
+log_step: 10
+device: "cuda:3"  # or "cpu"
+seed: 42
+val_ratio: 0.1
+scheduler_step_interval: batch
+test: true
+checkpoint:
+  save_best: true
+  save_last: false
+
+debug: false
+
+hydra:
+  run:
+    dir: ${script_dir:}/outputs/${hydra:job.name}/${now:%Y-%m-%d-%H-%M-%S}
+  job:
+    chdir: true

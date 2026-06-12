@@ -1,0 +1,6 @@
+_target_: model.WideResNet
+
+depth: 28
+widen_factor: 10
+dropout: 0.0
+activation_fn: "relu"

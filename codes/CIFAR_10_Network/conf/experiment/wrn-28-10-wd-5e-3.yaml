@@ -1,0 +1,31 @@
+# @package _global_
+
+defaults:
+  - override /model: wrn
+  - override /data: augmented
+  - override /optimizer: sgd
+  - override /scheduler: multi_step
+  - _self_
+
+max_epoch: 250
+device: "cuda:4"  # or "cpu"
+seed: 42
+val_ratio: 0
+test: true
+checkpoint:
+  save_best: true
+  save_last: true
+
+model:
+  depth: 28
+  widen_factor: 10
+  dropout: 0.0
+  activation_fn: "relu"
+
+optimizer:
+  _target_: torch.optim.SGD
+  _partial_: true
+  lr: 0.05
+  momentum: 0.9
+  nesterov: true
+  weight_decay: 0.005
